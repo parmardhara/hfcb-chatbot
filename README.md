@@ -1,6 +1,17 @@
-# Getting Started with Create React App
+# HFC Bank Infobip Live Chat
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a React-based customer support page that embeds an Infobip chatbot for live conversations.
+
+## Configure the chatbot
+
+1. Open `.env` in the project root.
+2. Set `REACT_APP_INFOBIP_CHATBOT_URL` to the published URL of your Infobip chatbot page.
+3. Optionally update:
+	- `REACT_APP_INFOBIP_CHATBOT_TITLE`
+	- `REACT_APP_SUPPORT_EMAIL`
+4. Restart the development server after changing environment variables.
+
+> Note: the chatbot is embedded inside an `iframe`. If your Infobip deployment blocks embedding with `X-Frame-Options` or CSP rules, use the **Open in new tab** link or publish a chatbot page that allows iframe embedding.
 
 ## Available Scripts
 
@@ -39,32 +50,14 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
-## Learn More
+## How it works
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- The left panel explains the support experience and shows configuration status.
+- The right panel embeds the Infobip chatbot when `REACT_APP_INFOBIP_CHATBOT_URL` is set.
+- If the URL is missing, the app shows a setup placeholder instead of a broken frame.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deployment notes
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Keep sensitive Infobip API keys out of the front end.
+- Prefer using a published chatbot page URL or a secure backend if you later add authenticated chat flows.
+- Rebuild the app after environment changes for production deployments.
